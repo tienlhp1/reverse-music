@@ -1,66 +1,73 @@
 # reverse-music
 
-Skill cho Claude Code: đưa một bài hát (link hoặc file), nó "mổ" bài đó ra xem được làm như thế nào,
-rồi viết prompt cho **Suno / Udio** để tạo bài mới cùng phong cách. Làm cho **V-pop** trước hết: đếm
-âm tiết, bắt vần và thanh bằng/trắc cho lời tiếng Việt.
+**English** | [Tiếng Việt](README.vi.md)
+
+A skill for Claude Code: give it a song (a link or a file) and it takes the song apart to see how it
+was made, then writes **Suno / Udio** prompts that produce new songs in the same style. Built for
+**V-pop** first: it counts syllables and tracks rhyme and level/oblique tones (bằng/trắc) in
+Vietnamese lyrics.
 
 ```
 reverse-music https://www.youtube.com/watch?v=<id>
 ```
 
-Script đo những gì con số quyết định được, hai mô hình âm thanh mở gọi tên những gì con số không nói
-được, Claude đọc kết quả và viết prompt. **Miễn phí: chạy hết trên máy của anh/chị, không tài khoản,
-không API key.**
+Scripts measure what numbers can settle, two open audio models name what numbers cannot, and Claude
+reads the results and writes the prompts. **Free: everything runs on your own machine, with no
+account and no API key.**
 
-Phỏng theo cách làm của [reverse-video](https://github.com/kelano86/reverse-video) (MIT).
+Modelled on the approach of [reverse-video](https://github.com/kelano86/reverse-video) (MIT).
 
-## Xem ví dụ
+## See an example
 
-[**Bài thử có đáp án**](examples/known-answer-song/teardown.md): một bài tổng hợp biết trước tempo,
-tông, hợp âm, cấu trúc, mẫu trống, chỗ đổi tông. Skill đo ra đúng hết, và đây là
-[bộ prompt Suno / Udio](examples/known-answer-song/prompts.md) viết từ kết quả đo.
+[**A test song with a known answer**](examples/known-answer-song/teardown.md): a synthesized song
+whose tempo, key, chords, structure, drum pattern and key change are known in advance. The skill
+measures all of them correctly, and here is the
+[set of Suno / Udio prompts](examples/known-answer-song/prompts.md) written from those measurements.
+(The example output is in Vietnamese.)
 
-![Bản đồ phối khí: các đoạn, vòng hợp âm, nhạc cụ nào chơi ở đâu, độ to, giọng nằm ở nốt nào](examples/known-answer-song/img/arrangement_map.png)
+![Arrangement map: sections, chord loops, which instruments play where, loudness, and where the voice sits](examples/known-answer-song/img/arrangement_map.png)
 
-## Nhận được gì
+## What you get
 
 ```
-teardowns/<nghệ-sĩ-tên-bài>/
-  teardown.md   bài phân tích: mỗi nhận định gắn nhãn đo được / nghe được / đọc được / suy luận
-  prompts.md    prompt dán thẳng vào Suno / Udio: ô Style, ô Lyrics có thẻ [Verse] [Chorus], ô Exclude
-  style.json    cùng nội dung ở dạng dữ liệu
-  img/          bản đồ phối khí
-  work/         audio, stem, lời chép, số đo thô (giữ riêng: đây là bản thu và lời của người khác)
+teardowns/<artist-song-title>/
+  teardown.md   the analysis: every claim is labelled measured / heard / read / inferred
+  prompts.md    prompts to paste straight into Suno / Udio: Style field, Lyrics field with [Verse] [Chorus] tags, Exclude field
+  style.json    the same content as data
+  img/          the arrangement map
+  work/         audio, stems, transcribed lyrics, raw measurements (kept apart: these are someone else's recording and words)
 ```
 
-| Đo gì | Bằng gì |
+| What is measured | How |
 |---|---|
-| Tempo, phách, vạch ô nhịp, loại nhịp, tempo có trôi không | librosa + kiểm tra chéo với tiếng snare |
-| Tông, tông ứng viên thứ hai, chỗ đổi tông | chroma trên các stem có cao độ |
-| Hợp âm từng ô, số La Mã, vòng hợp âm của từng đoạn | so khớp mẫu hợp âm + Viterbi |
-| Cấu trúc bài tính theo ô nhịp, đoạn nào lặp lại, đoán tên đoạn | ma trận tự tương đồng + lời lặp lại |
-| Mẫu trống kick / snare / hat trên lưới móc kép, swing, chùm ba | tách theo ba dải tần của stem trống |
-| Nhạc cụ nào chơi ở đoạn nào, lúc nào vào, chỗ trống ngừng | Demucs (vocals, drums, bass, guitar, piano, other) |
-| Quãng giọng, giọng nằm ở đâu trong từng đoạn, điệp khúc lên cao bao nhiêu | pYIN trên stem vocal |
-| Lời: số câu, âm tiết mỗi câu, sơ đồ vần, thanh cuối câu, câu hook lặp mấy lần, tỉ lệ tiếng Anh | Whisper (faster-whisper) + phân tích âm tiết tiếng Việt |
-| Độ to, dải động, cân bằng tần số, độ rộng stereo, giọng so với ban nhạc | ffmpeg EBU R128 + phổ |
-| Thể loại, tâm trạng, tên nhạc cụ, kiểu giọng, kiểu sản xuất | AST (527 lớp AudioSet) + CLAP (nhãn tiếng Anh tự do) |
+| Tempo, beats, bar lines, metre, whether the tempo drifts | librosa, cross-checked against the snare |
+| Key, second candidate key, key changes | chroma on the pitched stems |
+| Chord per bar, Roman numerals, the chord loop of each section | chord template matching + Viterbi |
+| Song structure in bars, which sections repeat, a guess at section names | self-similarity matrix + repeated lyrics |
+| Kick / snare / hat patterns on a sixteenth-note grid, swing, triplets | three frequency bands of the drum stem |
+| Which instruments play in which section, when they enter, where the drums drop out | Demucs (vocals, drums, bass, guitar, piano, other) |
+| Vocal range, where the voice sits in each section, how far the chorus climbs | pYIN on the vocal stem |
+| Lyrics: line count, syllables per line, rhyme scheme, line-ending tones, how often the hook repeats, share of English | Whisper (faster-whisper) + Vietnamese syllable analysis |
+| Loudness, dynamic range, frequency balance, stereo width, voice against the band | ffmpeg EBU R128 + spectrum |
+| Genre, mood, instrument names, voice type, production style | AST (527 AudioSet classes) + CLAP (free-form English labels) |
 
-Đưa 3 đến 5 bài của một nghệ sĩ, nó tách **phong cách** (cái giữ nguyên) khỏi **từng bài** (cái thay đổi).
-Đưa lại bản Suno vừa tạo, nó so với bài gốc xem thuộc tính nào đã trúng.
+Give it 3 to 5 songs by one artist and it separates the **style** (what stays the same) from **each
+song** (what changes). Give it the Suno track you just generated and it compares that with the
+original to show which attributes landed.
 
-## Cài đặt
+## Install
 
-Cần [Claude Code](https://claude.com/claude-code). Khoảng 10 phút, lần chạy đầu tải thêm chừng 3 GB model.
+Requires [Claude Code](https://claude.com/claude-code). About 10 minutes; the first run downloads
+roughly 3 GB of models.
 
-**1. Cài các chương trình nó dùng** (bỏ qua cái đã có).
+**1. Install the programs it uses** (skip any you already have).
 
-Mac (cần [Homebrew](https://brew.sh)):
+Mac (requires [Homebrew](https://brew.sh)):
 ```bash
 brew install git uv ffmpeg node
 ```
 
-Windows (PowerShell, từng dòng):
+Windows (PowerShell, one line at a time):
 ```powershell
 winget install Git.Git
 winget install astral-sh.uv
@@ -68,13 +75,13 @@ winget install Gyan.FFmpeg
 winget install OpenJS.NodeJS.LTS
 ```
 
-Đóng terminal rồi mở lại.
+Close the terminal and open it again.
 
-**2. Đặt skill vào thư mục skills của Claude Code.** Chép thư mục `reverse-music` này vào
-`~/.claude/skills/reverse-music` (Windows: `%USERPROFILE%\.claude\skills\reverse-music`), rồi mở
-terminal trong thư mục đó.
+**2. Put the skill in Claude Code's skills folder.** Copy this `reverse-music` folder to
+`~/.claude/skills/reverse-music` (Windows: `%USERPROFILE%\.claude\skills\reverse-music`), then open
+a terminal in that folder.
 
-**3. Cài gói Python** (uv tự tải đúng bản Python):
+**3. Install the Python packages** (uv downloads the right Python version itself):
 ```bash
 uv venv --python 3.12 .venv
 ```
@@ -82,7 +89,7 @@ uv venv --python 3.12 .venv
 uv pip install -r scripts/requirements.txt --torch-backend cpu
 ```
 
-**4. Kiểm tra.** Mac / Linux:
+**4. Check.** Mac / Linux:
 ```bash
 .venv/bin/python -I scripts/doctor.py
 ```
@@ -90,55 +97,60 @@ Windows:
 ```powershell
 .venv\Scripts\python.exe -I scripts\doctor.py
 ```
-Nó liệt kê thứ còn thiếu kèm lệnh sửa. Thêm `--fetch-models` để tải model ngay.
+It lists anything still missing along with the command to fix it. Add `--fetch-models` to download
+the models right away.
 
-## Dùng
+## Usage
 
-Mở Claude Code trong thư mục muốn lưu kết quả, rồi nói:
+Open Claude Code in the folder where you want the results saved, then say:
 
-- `reverse-music <link>`: một bài.
-- `reverse-music <link> <link> <link>`: phong cách của một nghệ sĩ qua nhiều bài.
-- "Viết prompt Suno giống style bài này: <link>, chủ đề là ...".
-- "Bản Suno này đã giống bài gốc chưa: <file mp3>".
+- `reverse-music <link>`: one song.
+- `reverse-music <link> <link> <link>`: an artist's style across several songs.
+- "Write a Suno prompt in the style of this song: <link>, the theme is ...".
+- "Does this Suno track sound like the original yet: <mp3 file>".
 
-Một bài 3 đến 4 phút mất khoảng 5 phút trên máy bàn đời mới (thử trên 4 nhân CPU: bài 2:42 đo hết 2,5
-phút, nghe thêm 1,5 phút), lâu hơn ở lần đầu vì tải model. File trong máy luôn chạy được:
-`reverse-music ~/Downloads/bai-hat.mp3`.
+A 3 to 4 minute song takes about 5 minutes on a recent desktop (tested on 4 CPU cores: a 2:42 song
+took 2.5 minutes to measure and another 1.5 minutes to listen to), longer on the first run because of
+the model downloads. Local files always work: `reverse-music ~/Downloads/song.mp3`.
 
-## Chưa làm được
+## Limitations
 
-- Ranh giới và tên các đoạn là phỏng đoán đầu tiên; Claude đối chiếu lại với lời. Bài phối dày, intro
-  tự do hay bản live dễ lệch một hai ô.
-- Tempo có thể bị nhân đôi hoặc chia đôi với bài không có snare rõ.
-- Hợp âm chỉ tới hợp âm ba và hợp âm bảy đơn giản; hòa âm jazz ra hợp âm gần nhất.
-- Đàn tranh, sáo trúc, synth, dàn dây đều rơi vào stem "other"; gọi tên chúng là việc của mô hình
-  nghe, có khi sai.
-- Whisper nghe lời hát tiếng Việt còn sai chữ. Số câu và số âm tiết đáng tin hơn từng chữ.
-- Mô hình nghe đoán tâm trạng kém (bài thử vui bị chấm "buồn"). Skill dựa vào tông, tempo và lời nhiều hơn.
-- Suno / Udio chỉ làm theo prompt một cách tương đối: BPM và tông là gợi ý, đổi tông theo yêu cầu
-  hay trượt. Giới hạn ký tự là số người dùng báo lại, không phải số công bố chính thức.
-- Mới thử trên một bài tổng hợp có đáp án và một bài country-pop tiếng Anh. **Chưa thử trên bản thu
-  V-pop thật.**
+- Section boundaries and names are a first guess; Claude checks them against the lyrics. Dense
+  arrangements, free-time intros and live recordings can easily be off by a bar or two.
+- Tempo can come out doubled or halved on songs without a clear snare.
+- Chords go only as far as triads and simple sevenths; jazz harmony comes out as the nearest chord.
+- Đàn tranh, bamboo flute, synths and string sections all land in the "other" stem; naming them is
+  the listening models' job, and they are sometimes wrong.
+- Whisper still gets words wrong in sung Vietnamese. Line and syllable counts are more reliable than
+  individual words.
+- The listening models are poor at guessing mood (the cheerful test song was scored "sad"). The skill
+  leans more on key, tempo and lyrics.
+- Suno / Udio follow a prompt only loosely: BPM and key are hints, and requested key changes often
+  slip. The character limits are numbers reported by users, not officially published ones.
+- So far tested only on one synthesized song with a known answer and one English country-pop song.
+  **Not yet tested on a real V-pop recording.**
 
-## Dùng cho đúng
+## Responsible use
 
-Học phong cách rồi làm bài của mình: tempo, vòng hợp âm, cấu trúc, cách phối, kiểu vần là thứ học
-được; giai điệu, lời, tên bài, tên và giọng nghệ sĩ, sample thì không. Prompt không nêu tên nghệ sĩ,
-lời viết mới hoàn toàn (`prompt.py --check` sẽ báo nếu trùng 4 chữ liền với lời gốc), và không tải
-bản thu gốc lên tính năng Cover / Extend trừ khi anh/chị có quyền với nó.
+Learn the style, then make your own song: tempo, chord loops, structure, arrangement and rhyme
+patterns can be learned; melody, lyrics, song titles, artists' names and voices, and samples cannot.
+Prompts do not name artists, the lyrics are written entirely new (`prompt.py --check` reports any run
+of 4 consecutive words that matches the original lyrics), and do not upload the original recording to
+Cover / Extend features unless you hold the rights to it.
 
-## Giấy phép và nguồn
+## License and sources
 
-Repo này theo giấy phép MIT. Nó tải và chạy các công cụ, model mở sau; không kèm sẵn cái nào:
+This repo is under the MIT license. It downloads and runs the open tools and models below; none of
+them is bundled:
 
-| Công cụ / model | Giấy phép |
+| Tool / model | License |
 |---|---|
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense |
 | [FFmpeg](https://ffmpeg.org) | LGPL / GPL |
 | [librosa](https://librosa.org) | ISC |
-| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) và trọng số Whisper medium | MIT |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and the Whisper medium weights | MIT |
 | [Demucs](https://github.com/adefossez/demucs) (code) | MIT |
-| Trọng số Demucs htdemucs_6s | chưa rõ, theo lời tác giả (huấn luyện một phần trên dữ liệu chỉ cho nghiên cứu); ở đây chỉ dùng để đo, trên máy |
+| Demucs htdemucs_6s weights | unclear, according to the author (trained partly on research-only data); used here only for measurement, on your machine |
 | [AST, MIT/ast-finetuned-audioset-10-10-0.4593](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593) | BSD 3-Clause |
 | [CLAP, laion/larger_clap_general](https://huggingface.co/laion/larger_clap_general) | Apache 2.0 |
 | PyTorch, Transformers, NumPy, SciPy, Matplotlib, SoundFile | BSD / Apache 2.0 / PSF |
