@@ -1,0 +1,23 @@
+# reverse-music: one Python venv, CPU only, no accounts, no API keys.
+# Set up from the skill folder (README has the full steps):
+#   uv venv --python 3.12 .venv
+#   uv pip install -r scripts/requirements.txt --torch-backend cpu
+# Model weights download on first use and are cached: Whisper medium ~1.5 GB, AST + CLAP ~1.2 GB,
+# Demucs (6-stem) ~55 MB.
+numpy
+scipy
+soundfile
+# beats, chroma, pitch tracking, structure
+librosa
+# the arrangement map
+matplotlib
+# lyrics, with word timestamps (Vietnamese supported)
+faster-whisper
+# download from a link
+yt-dlp
+# splits vocals / drums / bass / guitar / piano / other
+demucs
+# listen.py: free local audio models (AST for AudioSet tags, CLAP for plain-English labels)
+torch
+torchaudio
+transformers

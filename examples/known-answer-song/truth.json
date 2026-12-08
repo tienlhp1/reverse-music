@@ -1,0 +1,272 @@
+{
+ "bpm": 96,
+ "metre": 4,
+ "key": "C major",
+ "key_change": {
+  "section": "chorus 3",
+  "semitones": 2
+ },
+ "first_downbeat_s": 0.5,
+ "sections": [
+  {
+   "name": "intro",
+   "bar0": 0,
+   "bars": 4,
+   "t0": 0.5
+  },
+  {
+   "name": "verse 1",
+   "bar0": 4,
+   "bars": 8,
+   "t0": 10.5
+  },
+  {
+   "name": "pre-chorus 1",
+   "bar0": 12,
+   "bars": 4,
+   "t0": 30.5
+  },
+  {
+   "name": "chorus 1",
+   "bar0": 16,
+   "bars": 8,
+   "t0": 40.5
+  },
+  {
+   "name": "verse 2",
+   "bar0": 24,
+   "bars": 8,
+   "t0": 60.5
+  },
+  {
+   "name": "pre-chorus 2",
+   "bar0": 32,
+   "bars": 4,
+   "t0": 80.5
+  },
+  {
+   "name": "chorus 2",
+   "bar0": 36,
+   "bars": 8,
+   "t0": 90.5
+  },
+  {
+   "name": "bridge",
+   "bar0": 44,
+   "bars": 8,
+   "t0": 110.5
+  },
+  {
+   "name": "chorus 3",
+   "bar0": 52,
+   "bars": 8,
+   "t0": 130.5
+  },
+  {
+   "name": "outro",
+   "bar0": 60,
+   "bars": 4,
+   "t0": 150.5
+  }
+ ],
+ "chords_per_bar": [
+  "C",
+  "F",
+  "C",
+  "F",
+  "C",
+  "G",
+  "Am",
+  "F",
+  "C",
+  "G",
+  "Am",
+  "F",
+  "Dm",
+  "G",
+  "Dm",
+  "G",
+  "F",
+  "G",
+  "C",
+  "Am",
+  "F",
+  "G",
+  "C",
+  "Am",
+  "C",
+  "G",
+  "Am",
+  "F",
+  "C",
+  "G",
+  "Am",
+  "F",
+  "Dm",
+  "G",
+  "Dm",
+  "G",
+  "F",
+  "G",
+  "C",
+  "Am",
+  "F",
+  "G",
+  "C",
+  "Am",
+  "Am",
+  "Em",
+  "F",
+  "G",
+  "Am",
+  "Em",
+  "F",
+  "G",
+  "G",
+  "A",
+  "D",
+  "Bm",
+  "G",
+  "A",
+  "D",
+  "Bm",
+  "D",
+  "G",
+  "D",
+  "G"
+ ],
+ "drums": {
+  "verse": {
+   "kick": [
+    0,
+    8
+   ],
+   "snare": [
+    4,
+    12
+   ],
+   "hat": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ]
+  },
+  "pre": {
+   "kick": [
+    0,
+    8
+   ],
+   "snare": [
+    4,
+    12
+   ],
+   "hat": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ]
+  },
+  "chorus": {
+   "kick": [
+    0,
+    4,
+    8,
+    12
+   ],
+   "snare": [
+    4,
+    12
+   ],
+   "hat": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  "half": {
+   "kick": [
+    0
+   ],
+   "snare": [
+    8
+   ],
+   "hat": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ]
+  }
+ },
+ "lyrics": {
+  "verse 1": [
+   "Chiều nay mưa rơi trên phố vắng",
+   "Mình anh lang thang trong nắng",
+   "Nhớ em từng đêm thương nhớ",
+   "Lòng anh vẫn mong chờ"
+  ],
+  "pre-chorus 1": [
+   "Thời gian trôi qua thật nhanh",
+   "Còn lại mình anh"
+  ],
+  "chorus 1": [
+   "Em ơi đừng đi xa nhé",
+   "Ở lại cùng anh đêm nay",
+   "Dù cho ngày mai có đổi thay",
+   "Tình mình mãi không phai"
+  ],
+  "verse 2": [
+   "Ngày mai khi nắng lên cao",
+   "Mình cùng nhau đi qua bao",
+   "Con đường xưa ta đã hứa",
+   "Giờ này còn đâu nữa"
+  ],
+  "pre-chorus 2": [
+   "Thời gian trôi qua thật nhanh",
+   "Còn lại mình anh"
+  ],
+  "chorus 2": [
+   "Em ơi đừng đi xa nhé",
+   "Ở lại cùng anh đêm nay",
+   "Dù cho ngày mai có đổi thay",
+   "Tình mình mãi không phai"
+  ],
+  "bridge": [
+   "Dù cho mai sau có ra sao",
+   "Anh vẫn nhớ mãi phút ban đầu"
+  ],
+  "chorus 3": [
+   "Em ơi đừng đi xa nhé",
+   "Ở lại cùng anh đêm nay",
+   "Dù cho ngày mai có đổi thay",
+   "Tình mình mãi không phai"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# someone else's recordings and words never go in a repo
+teardowns/*/work/
+teardowns/*/*/work/
+work/
+*.wav
+*.mp3
+*.m4a
+*.flac
